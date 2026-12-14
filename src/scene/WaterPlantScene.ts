@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { PROCESS_UNITS, STAGE_COLORS, type ProcessUnit, type UnitKind } from './plantData';
+import { PROCESS_UNITS, STAGE_COLORS, type ProcessUnit } from './plantData';
 
 export interface SceneCallbacks {
   onSelect?: (id: string | null) => void;
@@ -26,7 +26,6 @@ export class WaterPlantScene {
   private mixers: THREE.Object3D[] = [];
   private flowDots: { mesh: THREE.Mesh; offset: number; speed: number }[] = [];
   private flowCurve: THREE.CatmullRomCurve3;
-  private selectedId: string | null = null;
   private hoverId: string | null = null;
   private disposables: { dispose: () => void }[] = [];
 
@@ -490,7 +489,6 @@ export class WaterPlantScene {
   }
 
   select(id: string | null): void {
-    this.selectedId = id;
     this.unitGroups.forEach((group, key) => {
       const active = key === id;
       group.traverse((obj) => {
